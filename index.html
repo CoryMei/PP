@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+    />
+    <title>打屁屁大作战</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="authOverlay" class="auth-overlay" aria-live="polite">
+        <div id="authPanel" class="auth-panel">
+          <h2 class="auth-title">🍑 屁屁身份认证系统</h2>
+          <label class="auth-label" for="nameInput">请输入你的名字</label>
+          <input
+            id="nameInput"
+            class="auth-input"
+            type="text"
+            maxlength="20"
+            autocomplete="name"
+            placeholder="请输入你的名字"
+          />
+          <button id="authBtn" class="auth-btn" type="button">开始认证</button>
+          <div id="authLines" class="auth-lines"></div>
+          <p id="authHint" class="auth-hint">
+            系统将验证你的屁屁身份<br />
+            认证通过后即可开始挑战
+          </p>
+          <p class="auth-warning">⚠ 本系统对世界级屁屁高度敏感</p>
+          <p id="authFooter" class="auth-footer"></p>
+        </div>
+      </section>
+      <header class="hero">
+        <h1 id="gameTitle">打屁屁大作战 <span id="berserkBadge" class="berserk-badge">BERSERK</span></h1>
+        <p class="subtitle">30 秒内尽可能多地追着屁屁打，冲高分！</p>
+        <p class="tips">玩法：直接点🍑即可得分，点空白会断连击。</p>
+        <div class="toggle-row">
+          <button id="soundBtn" class="sound-btn" type="button" aria-label="切换音效">
+            🔊 音效开
+          </button>
+          <button id="r18Btn" class="mode-btn" type="button" aria-label="切换R18-lite模式">
+            🩷 R18-lite 关
+          </button>
+        </div>
+      </header>
+
+      <section class="hud">
+        <div>得分：<span id="score">0</span></div>
+        <div>剩余时间：<span id="time">30</span>s</div>
+        <div>连击：<span id="combo">0</span></div>
+      </section>
+      <section class="toolbox" aria-label="选择打屁屁工具">
+        <p class="toolbox-title">选择工具</p>
+        <div class="tool-options" id="toolOptions">
+          <button class="tool-btn active" type="button" data-tool="hand">
+            🖐️ 手掌
+          </button>
+          <button class="tool-btn" type="button" data-tool="cane">🦯 藤条</button>
+        </div>
+      </section>
+
+      <section class="arena" id="arena">
+        <div id="prestartOverlay" class="prestart-overlay" aria-hidden="true">
+          <p id="prestartLine" class="prestart-line">准备好了吗，屁屁？</p>
+          <p id="countdownNum" class="countdown-num">3</p>
+        </div>
+        <div id="arenaFlash" class="arena-flash" aria-hidden="true"></div>
+        <div id="teaseBubble" class="tease-bubble" aria-hidden="true"></div>
+        <div id="comboFx" class="combo-fx" aria-hidden="true"></div>
+        <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+        <div id="toolVisual" class="tool-visual tool-hand" aria-hidden="true">
+          <span id="toolVisualIcon" class="tool-visual-icon">🖐️</span>
+        </div>
+        <button id="target" class="target" aria-label="打屁屁">🍑</button>
+        <div id="hitText" class="hit-text" aria-hidden="true"></div>
+      </section>
+
+      <section class="controls">
+        <button id="startBtn">开始游戏</button>
+        <button id="restartBtn" disabled>再来一局</button>
+      </section>
+
+      <p id="message" class="message">点击“开始游戏”后，追着🍑打！</p>
+      <p id="endBadge" class="end-badge" aria-live="polite"></p>
+      <section id="leaderboard" class="leaderboard" aria-live="polite">
+        <h3>屁屁排行榜</h3>
+        <ol id="leaderboardList"></ol>
+      </section>
+      <div id="achievementToast" class="achievement-toast" aria-live="polite"></div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
